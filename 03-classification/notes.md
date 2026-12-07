@@ -14,3 +14,17 @@
 - 3.12 Using the model
 - 3.13 Summary
 - 3.14 Explore more
+
+
+### 3.1 Churn prediction project
+#### The problem of churn
+Churn is when a customer stops using a service.
+The idea is simple: for every customer, we compute a score between 0 and 1 - the probability that this customer is about to churn. Then the company can target the customers with high scores and try to retain them, for example by sending an email with discounts or special promotions.
+
+#### Classification
+To predict this score we use machine learning. The task is binary classification: we look at one customer and predict one of two possible outcomes. For the i-th customer, we want our model g to approximate the target y: g(xi) ≈ yi
+In the formula,
+yi is the model's prediction and belongs to {0,1}, with 0 being the negative value or no churning, and 1 the positive value or churning.
+
+- 1 is the positive class: the customer churned
+- 0 is the negative class: the customer stayed
