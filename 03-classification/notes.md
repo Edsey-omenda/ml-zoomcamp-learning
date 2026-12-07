@@ -15,16 +15,37 @@
 - 3.13 Summary
 - 3.14 Explore more
 
-
 ### 3.1 Churn prediction project
+
 #### The problem of churn
+
 Churn is when a customer stops using a service.
 The idea is simple: for every customer, we compute a score between 0 and 1 - the probability that this customer is about to churn. Then the company can target the customers with high scores and try to retain them, for example by sending an email with discounts or special promotions.
 
 #### Classification
+
 To predict this score we use machine learning. The task is binary classification: we look at one customer and predict one of two possible outcomes. For the i-th customer, we want our model g to approximate the target y: g(xi) ≈ yi
 In the formula,
 yi is the model's prediction and belongs to {0,1}, with 0 being the negative value or no churning, and 1 the positive value or churning.
 
 - 1 is the positive class: the customer churned
 - 0 is the negative class: the customer stayed
+
+### 3.2 Data preparation
+
+This session covered data obtention and some procedures of data preparation.
+
+#### Commands, functions, and methods:
+
+- !wget - Linux shell command for downloading data
+- pd.read.csv() - read csv files
+- df.head() - take a look of the dataframe
+- df.head().T - take a look of the transposed dataframe
+- df.columns - retrieve column names of a dataframe
+- df.columns.str.lower() - lowercase all the letters in the columns names of a dataframe
+- df.columns.str.replace(' ', '\_') - replace the space separator in the columns names of a dataframe
+- df.dtypes - retrieve data types of all series
+- df.index - retrieve indices of a dataframe
+- pd.to_numeric() - convert a series values to numerical values. The errors='coerce' argument allows making the transformation despite some encountered errors.
+- df.fillna() - replace NAs with some value
+- (df.x == "yes").astype(int) - convert x series of yes-no values to numerical values.
