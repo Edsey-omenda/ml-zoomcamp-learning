@@ -83,3 +83,11 @@ Classes, functions, and methods:
 #### Functions and methods:
 - df.groupby('x').y.agg([mean()]) - returns a dataframe with mean of y series grouped by x series
 - display(x) displays an output in the cell of a jupyter notebook.
+
+### 3.6 Feature importance: Mutual information
+Mutual information is a concept from information theory, which measures how much we can learn about one variable if we know the value of another. In this project, we can think of this as how much do we learn about churn if we have the information from a particular feature. So, it is a measure of the importance of a categorical variable.
+
+#### Classes, functions, and methods:
+- mutual_info_score(x, y) - Scikit-Learn class for calculating the mutual information between the x target variable and y feature.
+- df[x].apply(y) - apply a y function to the x series of the df dataframe.
+- df.sort_values(ascending=False).to_frame(name='x') - sort values in an ascending order and called the column as x.
