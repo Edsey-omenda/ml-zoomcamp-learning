@@ -50,25 +50,36 @@ This session covered data obtention and some procedures of data preparation.
 - df.fillna() - replace NAs with some value
 - (df.x == "yes").astype(int) - convert x series of yes-no values to numerical values.
 
-
 ### 3.3 Setting up the validation framework
+
 Before training anything, we split the data into train, validation and test sets using Scikit-Learn, and we put the target variable aside so it cannot leak into the features.
 
 Splitting the dataset with Scikit-Learn.
 Classes, functions, and methods:
+
 - train_test_split - Scikit-Learn class for splitting a dataset into two parts. The test_size argument states how large the test set should be. The random_state argument sets a random seed for reproducibility purposes.
 - df.reset_index(drop=True) - reset the indices of a dataframe and delete the previous ones.
 - df.x.values - extract the values from x series
 - del df['x'] - delete x series from a dataframe
 
 ### 3.4 Exploratory Data Analysis (EDA)
+
 - Checking missing values
 - Looking at the distribution of the target variable (churn)
 - Looking at numerical and categorical variables
 
 #### Functions and methods:
+
 - df.isnull().sum() - returns the number of null values in the dataframe.
 - df.x.value_counts() returns the number of values for each category in x series. The normalize=True argument retrieves the percentage of each category. In this project, the mean of churn is equal to the churn rate obtained with the value_counts method.
 - round(x, y) - round an x number with y decimal places
 - df[x].nunique() - returns the number of unique values in x series.
 
+### 3.5 Feature importance: Churn rate and risk ratio
+
+1. Churn rate: Difference between global mean of the target variable and mean of the target variable for categories of a feature. If this difference is greater than 0, it means that the category is less likely to churn, and if the difference is lower than 0, the group is more likely to churn. The larger differences are indicators that a variable is more important than others.
+2. Risk ratio: Ratio between mean of the target variable for categories of a feature and global mean of the target variable. If this ratio is greater than 1, the category is more likely to churn, and if the ratio is lower than 1, the category is less likely to churn. It expresses the feature importance in relative terms.
+
+#### Functions and methods:
+- df.groupby('x').y.agg([mean()]) - returns a dataframe with mean of y series grouped by x series
+- display(x) displays an output in the cell of a jupyter notebook.
