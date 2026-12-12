@@ -81,13 +81,36 @@ Classes, functions, and methods:
 2. Risk ratio: Ratio between mean of the target variable for categories of a feature and global mean of the target variable. If this ratio is greater than 1, the category is more likely to churn, and if the ratio is lower than 1, the category is less likely to churn. It expresses the feature importance in relative terms.
 
 #### Functions and methods:
+
 - df.groupby('x').y.agg([mean()]) - returns a dataframe with mean of y series grouped by x series
 - display(x) displays an output in the cell of a jupyter notebook.
 
 ### 3.6 Feature importance: Mutual information
+
 Mutual information is a concept from information theory, which measures how much we can learn about one variable if we know the value of another. In this project, we can think of this as how much do we learn about churn if we have the information from a particular feature. So, it is a measure of the importance of a categorical variable.
 
 #### Classes, functions, and methods:
+
 - mutual_info_score(x, y) - Scikit-Learn class for calculating the mutual information between the x target variable and y feature.
 - df[x].apply(y) - apply a y function to the x series of the df dataframe.
 - df.sort_values(ascending=False).to_frame(name='x') - sort values in an ascending order and called the column as x.
+
+### 3.7 Feature importance: Correlation
+
+Correlation coefficient measures the degree of dependency between two variables. This value is negative if one variable grows while the other decreases, and it is positive if both variables increase. Depending on its size, the dependency between both variables could be low, moderate, or strong. It allows measuring the importance of numerical variables.
+
+If r is correlation coefficient, then the correlation between two variables is:
+
+- LOW when r is between [0, -0.2) or [0, 0.2)
+- MEDIUM when r is between [-0.2, -0.5) or [0.2, 0.5)
+- STRONG when r is between [-0.5, -1.0] or [0.5, 1.0]
+
+Positive Correlation vs. Negative Correlation
+
+- When r is positive, an increase in x will increase y.
+- When r is negative, an increase in x will decrease y.
+- When r is 0, a change in x does not affect y.
+
+#### Functions and methods:
+
+df[x].corrwith(y) - returns the correlation between x and y series. This is a function from pandas.
